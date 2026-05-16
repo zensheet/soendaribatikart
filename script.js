@@ -31,16 +31,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.querySelector('.nav-links');
     if (menuToggle) {
         menuToggle.addEventListener('click', () => {
-            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
-            navLinks.style.flexDirection = 'column';
-            navLinks.style.position = 'absolute';
-            navLinks.style.top = '100px';
-            navLinks.style.left = '0';
-            navLinks.style.width = '100%';
-            navLinks.style.background = '#f5f5f0';
-            navLinks.style.padding = '40px';
-            navLinks.style.textAlign = 'center';
-            navLinks.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+            navLinks.classList.toggle('active_mobile');
+            const icon = menuToggle.querySelector('i');
+            if (navLinks.classList.contains('active_mobile')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
         });
     }
 
